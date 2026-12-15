@@ -1,0 +1,55 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const awards = (await getCollection("awards")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+---
+<Base title="Awards - Hong Jin">
+  <section style="padding: 3rem 0 1rem;">
+    <h1>Awards</h1>
+    <p class="muted">竞赛获奖与荣誉。</p>
+  </section>
+
+  <div class="list">
+    {awards.map((a) => (
+      <div class="card item">
+        {a.data.cover ? (
+          <img class="cover" src={a.data.cover} alt={a.data.title} />
+        ) : (
+          <div class="cover cover-fallback">🏆</div>
+        )}
+        <div class="body">
+          <div class="head">
+            <h2>{a.data.title}</h2>
+            <time class="muted">{a.data.date.toISOString().slice(0, 10)}</time>
+          </div>
+          <p class="muted">{a.data.description}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .list { display: grid; gap: 1.2rem; }
+  .item { display: flex; gap: 1.4rem; align-items: center; }
+  .cover {
+    width: 180px; height: 120px; object-fit: cover;
+    border-radius: 10px; flex-shrink: 0;
+  }
+  .cover-fallback {
+    display: flex; align-items: center; justify-content: center; font-size: 2.4rem;
+    background: linear-gradient(135deg, rgba(122,162,255,0.18), rgba(176,122,255,0.18));
+  }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .head h2 { margin: 0; font-size: 1.15rem; }
+  time { font-size: 0.85rem; white-space: nowrap; }
+  .body { flex: 1; }
+  .body p { margin: 0.4rem 0 0; }
+  @media (max-width: 600px) {
+    .item { flex-direction: column; align-items: stretch; }
+    .cover { width: 100%; height: 150px; }
+  }
+</style>

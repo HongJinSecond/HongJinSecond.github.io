@@ -1,0 +1,51 @@
+---
+import Background from "../components/Background.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "Hong Jin 的个人主页" } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { href: "/projects/", label: "Projects" },
+  { href: "/papers/", label: "Papers" },
+  { href: "/posts/", label: "Posts" },
+  { href: "/awards/", label: "Awards" },
+];
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <Background />
+    <nav class="nav">
+      <div class="container nav-inner">
+        <a class="nav-logo" href="/">Hong<span>Jin</span></a>
+        <div class="nav-links">
+          {nav.map((item) => (
+            <a href={item.href} class={path.startsWith(item.href) ? "active" : ""}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        © {new Date().getFullYear()} Hong Jin · Built with Astro · Deployed on GitHub Pages
+      </div>
+    </footer>
+  </body>
+</html>

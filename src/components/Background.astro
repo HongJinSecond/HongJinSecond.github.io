@@ -1,0 +1,52 @@
+---
+// 全站背景：canvas-nest.js（https://github.com/hustcc/canvas-nest.js）
+// 炫彩：叠加多个官方实例，每实例一种颜色，零自绘代码
+// 惯性：虚拟鼠标每帧向真实光标插值追赶（缓动），库收到的始终是平滑位置
+---
+<script>
+  import CanvasNest from "canvas-nest.js";
+
+  // ---------- 虚拟鼠标：惯性 + 缓动 ----------
+  // 真实光标是"目标点"，虚拟鼠标以固定比例追赶，形成拖尾惯性
+  const target = { x: innerWidth / 2, y: innerHeight / 2 };
+  const smooth = { x: target.x, y: target.y };
+  const EASE = 0.06; // 越小惯性越强（拖得越久），越大跟手越快
+
+  window.addEventListener("mousemove", (e) => {
+    if ((e as any).__virtual) return; // 忽略自己派发的虚拟事件
+    target.x = e.clientX;
+    target.y = e.clientY;
+  });
+
+
+  function tick() {
+    const dx = target.x - smooth.x;
+    const dy = target.y - smooth.y;
+    // 位置有变化才派发，静止时零开销
+    if (Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05) {
+      smooth.x += dx * EASE;
+      smooth.y += dy * EASE;
+      const ev = new MouseEvent("mousemove", {
+        clientX: smooth.x,
+        clientY: smooth.y,
+      });
+      (ev as any).__virtual = true;
+      window.dispatchEvent(ev);
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  // ---------- 炫彩巢状背景：紫 / 蓝 / 青 / 粉 ----------
+  const palette = ["176,122,255", "122,162,255", "94,234,212", "244,114,182"];
+
+  palette.forEach((rgb) => {
+    new CanvasNest(document.body, {
+      color: rgb,
+      pointColor: rgb,
+      opacity: 0.9,
+      count: 25, // 每色 25，共 100，降低绘制负担
+      zIndex: -1,
+    });
+  });
+</script>
