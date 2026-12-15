@@ -2,31 +2,34 @@
 import Base from "../layouts/Base.astro";
 import { getCollection } from "astro:content";
 
-// ============ 个人档案：改成你自己的 ============
+// ============ 个人档案 ============
 const profile = {
-  name: "Hong Jin",
-  role: "计算机科学与技术 · 本科在读",
-  bio: "热爱编程与系统设计，关注图形学 / 分布式 / AI 方向。这个网站记录我的项目、论文与学习轨迹。",
-  avatar: "/avatar.jpg", // 把照片放到 public/avatar.jpg 即可显示；没有则显示首字母
-  avatarText: "HJ",
+  name: "陈左维",
+  role: "哈尔滨工业大学 · 软件工程 硕士在读",
+  bio: "研究方向为即时软件缺陷预测（JIT-SDP），同时深耕 Agent / AIGC 应用与深度学习。有一作 CCF-B 论文、软著与专利产出，曾在华为计算产品线从事 AI 应用开发。",
+  avatar: "/avatar.jpg", // 把照片放到 public/avatar.jpg 即可显示；没有则显示首字
+  avatarText: "陈",
   links: [
     { label: "GitHub", href: "https://github.com/HongJinSecond" },
-    { label: "Email", href: "mailto:your_email@example.com" },
+    { label: "Email", href: "mailto:756547077@qq.com" },
     { label: "简历 PDF", href: "/files/cv.pdf" },
   ],
 };
 
 const education = [
-  { period: "2023.09 - 至今", title: "某某大学 · 计算机科学与技术", detail: "本科 · GPA x.x/4.0 · 主修：操作系统、计网、组成原理" },
+  { period: "2025.09 - 2027.12（预计）", title: "哈尔滨工业大学 · 计算学部", detail: "软件工程 · 学术型硕士（本科保研直升本校）", logo: "/images/logos/hit.png", logoText: "HIT" },
+  { period: "2021.09 - 2025.06", title: "哈尔滨工业大学 · 未来技术学院", detail: "计算机科学与技术 · 本科", logo: "/images/logos/hit.png", logoText: "HIT" },
 ];
 const experience = [
-  { period: "2025.06 - 2025.09", title: "某某公司 · 后端开发实习生（示例）", detail: "参与 XXX 系统开发，负责 XXX 模块" },
+  { period: "2026.09 - 至今", title: "华为技术有限公司 · ICT-BG 计算产品线 | AI 应用开发", detail: "参与 MindStudio 算子检测工具 mssanitizer 优化：算子性能开销分析（打点 / 火焰图）、工具性能优化与问题修复", logo: "/images/logos/huawei.png", logoText: "HW", kind: "实习" },
+  { period: "2025.02 - 2025.05", title: "怒风网络（重庆览辉信息技术）| AI 模型开发", detail: "业务 AI 方案调研与选型、本地模型部署与 API 开发、模型训练与微调", logo: "", logoText: "怒风", kind: "实习" },
 ];
 const research = [
-  "高效注意力机制 / LLM 推理加速（示例）",
-  "实时渲染与物理仿真（示例）",
+  "即时软件缺陷预测（JIT-SDP）：分支依赖特征挖掘、数据异质性自适应",
+  "Agent / AIGC 应用：LangChain / LangGraph、RAG 知识库、情感化语音交互",
+  "AI Infra：大模型开发部署、端到端模型落地",
 ];
-const skills = ["C/C++", "Python", "Java", "TypeScript", "Linux", "Docker", "PyTorch", "Git"];
+const skills = ["Python", "C++", "C#", "PyTorch", "Transformer / Diffusion", "LangChain / LangGraph", "RAG", "Gradio / ComfyUI", "模型部署", "Git"];
 
 // 奖项亮点自动取自 awards 集合（完整列表在 /awards/）
 
@@ -39,7 +42,7 @@ const awards = (await getCollection("awards")).sort(byDateDesc).slice(0, 2);
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
 const fmtYear = (d: Date) => d.getFullYear().toString();
 ---
-<Base title="Hong Jin - 个人主页">
+<Base title="陈左维 - 个人主页">
   <!-- ============ 1. 个人档案 ============ -->
   <section class="profile">
     <div class="profile-head reveal reveal-1">
@@ -57,14 +60,20 @@ const fmtYear = (d: Date) => d.getFullYear().toString();
       </div>
     </div>
 
-    <div class="profile-grid reveal reveal-2">
+    <div class="timeline-stack reveal reveal-2">
       <div class="card">
         <h2>🎓 教育经历</h2>
         {education.map((e) => (
           <div class="entry">
-            <strong>{e.title}</strong>
-            <span class="muted period">{e.period}</span>
-            <p class="muted">{e.detail}</p>
+            <div class="logo">
+              <span>{e.logoText}</span>
+              {e.logo && <img src={e.logo} alt={e.title} onerror="this.remove()" />}
+            </div>
+            <div class="entry-body">
+              <strong>{e.title}</strong>
+              <span class="muted period">{e.period}</span>
+              <p class="muted">{e.detail}</p>
+            </div>
           </div>
         ))}
       </div>
@@ -72,12 +81,22 @@ const fmtYear = (d: Date) => d.getFullYear().toString();
         <h2>💼 工作 / 实习经历</h2>
         {experience.map((e) => (
           <div class="entry">
-            <strong>{e.title}</strong>
-            <span class="muted period">{e.period}</span>
-            <p class="muted">{e.detail}</p>
+            <div class="logo">
+              <span>{e.logoText}</span>
+              {e.logo && <img src={e.logo} alt={e.title} onerror="this.remove()" />}
+            </div>
+            <div class="entry-body">
+              <strong>{e.title}</strong>
+              <span class="muted period">{e.period}</span>
+              <p class="muted">{e.detail}</p>
+            </div>
+            {e.kind && <span class="kind-badge">{e.kind}</span>}
           </div>
         ))}
       </div>
+    </div>
+
+    <div class="profile-grid reveal reveal-3">
       <div class="card">
         <h2>🔬 研究内容</h2>
         <ul class="muted">{research.map((r) => <li>{r}</li>)}</ul>
@@ -192,11 +211,29 @@ const fmtYear = (d: Date) => d.getFullYear().toString();
   }
   .link-btn:hover { text-decoration: none; border-color: var(--accent); box-shadow: 0 0 16px rgba(122,162,255,0.25); }
 
-  .profile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
-  .profile-grid h2 { margin: 0 0 0.8rem; font-size: 1.1rem; }
-  .entry { margin-bottom: 0.8rem; }
-  .entry:last-child { margin-bottom: 0; }
-  .entry p { margin: 0.2rem 0 0; font-size: 0.9rem; }
+  .profile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin-top: 1.2rem; }
+  .profile-grid h2, .timeline-stack h2 { margin: 0 0 1rem; font-size: 1.1rem; }
+  /* 长条列表：logo + 内容，条目间分隔线 */
+  .timeline-stack { display: grid; gap: 1.2rem; }
+  .entry { display: flex; gap: 1.1rem; align-items: flex-start; padding: 0.6rem 0; position: relative; }
+  .entry + .entry { border-top: 1px solid var(--border); }
+  /* 右上角类型标签（实习 / 全职等） */
+  .kind-badge {
+    position: absolute; top: 0.7rem; right: 0;
+    font-size: 0.72rem; padding: 0.08rem 0.6rem; border-radius: 999px;
+    color: var(--accent); border: 1px solid rgba(122, 162, 255, 0.4);
+    background: rgba(122, 162, 255, 0.1);
+  }
+  .logo {
+    position: relative; flex-shrink: 0;
+    width: 52px; height: 52px; border-radius: 12px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700; color: #fff;
+    background: linear-gradient(135deg, #7aa2ff, #b07aff);
+  }
+  .logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 6px; }
+  .entry-body { flex: 1; min-width: 0; padding-right: 3.2rem; }
+  .entry-body p { margin: 0.2rem 0 0; font-size: 0.9rem; }
   .period { display: block; font-size: 0.82rem; }
   .profile-grid ul { margin: 0; padding-left: 1.2rem; }
 

@@ -6,7 +6,7 @@ interface Props {
   title: string;
   description?: string;
 }
-const { title, description = "Hong Jin 的个人主页" } = Astro.props;
+const { title, description = "陈左维的个人主页" } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
   { href: "/projects/", label: "Projects" },
@@ -44,7 +44,7 @@ const nav = [
 
     <footer class="footer">
       <div class="container">
-        © {new Date().getFullYear()} Hong Jin · Built with Astro · Deployed on GitHub Pages
+        © {new Date().getFullYear()} 陈左维 · Built with Astro · Deployed on GitHub Pages
       </div>
     </footer>
   </body>
