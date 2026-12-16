@@ -1,5 +1,6 @@
 ---
-title: "vLLM Ascend 开源项目贡献赛 · 三等奖"
-description: "参与 vLLM Ascend 开源项目贡献，围绕昇腾生态的大模型推理能力进行开发与优化，获三等奖。"
-date: 2026-08-01
+title: "第八届开源创新大赛 · vLLM Ascend 开源项目贡献赛三等奖"
+description: "与齐星宇、孟令中、杨光组成 demotest 团队，获开源项目贡献赛道三等奖。"
+date: 2026-08-16
+cover: /images/awards/vllm-ascend-2026.webp
 ---
