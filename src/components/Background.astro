@@ -10,7 +10,7 @@
   // 真实光标是"目标点"，虚拟鼠标以固定比例追赶，形成拖尾惯性
   const target = { x: innerWidth / 2, y: innerHeight / 2 };
   const smooth = { x: target.x, y: target.y };
-  const EASE = 0.06; // 越小惯性越强（拖得越久），越大跟手越快
+  const EASE = 0.08; // 越小惯性越强（拖得越久），越大跟手越快
 
   window.addEventListener("mousemove", (e) => {
     if ((e as any).__virtual) return; // 忽略自己派发的虚拟事件
@@ -44,8 +44,8 @@
     new CanvasNest(document.body, {
       color: rgb,
       pointColor: rgb,
-      opacity: 0.9,
-      count: 25, // 每色 25，共 100，降低绘制负担
+      opacity: 1,
+      count: 50, // 每色 25，共 100，降低绘制负担
       zIndex: -1,
     });
   });
